@@ -480,4 +480,9 @@ final class DatabaseTest extends TestCase
         static::$database->exec($sql);
         self::assertSame($sql, static::$database->getLastQuery());
     }
+
+    public function testCharsets() : void
+    {
+        self::assertIsArray(static::$database->getCharsets());
+    }
 }
