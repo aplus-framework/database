@@ -70,7 +70,7 @@ class Database
         'options' => [
             \MYSQLI_OPT_CONNECT_TIMEOUT => 10,
             \MYSQLI_OPT_INT_AND_FLOAT_NATIVE => 1,
-            \MYSQLI_OPT_LOCAL_INFILE => 1,
+            \MYSQLI_OPT_LOCAL_INFILE => 0,
         ],
         'report' => \MYSQLI_REPORT_ALL & ~\MYSQLI_REPORT_INDEX,
     ];
