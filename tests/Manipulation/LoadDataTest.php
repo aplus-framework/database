@@ -10,6 +10,7 @@
 namespace Tests\Database\Manipulation;
 
 use Aplus\Database\Manipulation\LoadData;
+use InvalidArgumentException;
 use Tests\Database\TestCase;
 
 final class LoadDataTest extends TestCase
@@ -37,7 +38,7 @@ final class LoadDataTest extends TestCase
 
     public function testInvalidOption() : void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid option: foo');
         $this->loadData->options('foo')->sql();
     }
@@ -63,6 +64,16 @@ final class LoadDataTest extends TestCase
                 ->charset('utf8')
                 ->sql()
         );
+    }
+
+    public function testInvalidCharset() : void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid charset: foo');
+        $this->loadData->infile('/tmp/foo')
+            ->intoTable('users')
+            ->charset('foo')
+            ->sql();
     }
 
     public function testColumns() : void
