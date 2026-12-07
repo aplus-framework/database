@@ -244,7 +244,15 @@ class LoadData extends Statement
         if (!isset($this->sql['ignore_lines'])) {
             return null;
         }
+        $this->validateIgnoreLines($this->sql['ignore_lines']);
         return " IGNORE {$this->sql['ignore_lines']} LINES";
+    }
+
+    protected function validateIgnoreLines(int $number) : void
+    {
+        if ($number < 0) {
+            throw new InvalidArgumentException('Invalid number: ' . $number);
+        }
     }
 
     /**

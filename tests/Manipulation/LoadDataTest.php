@@ -128,6 +128,21 @@ final class LoadDataTest extends TestCase
         );
     }
 
+    public function testInvalidNumberToIgnoreLines() : void
+    {
+        $this->loadData->intoTable('users')
+            ->infile('/tmp/foo')
+            ->ignoreLines(0)
+            ->sql();
+        $this->loadData->reset();
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid number: -1');
+        $this->loadData->intoTable('users')
+            ->infile('/tmp/foo')
+            ->ignoreLines(-1)
+            ->sql();
+    }
+
     public function testRun() : void
     {
         static::$database->exec('DROP TABLE IF EXISTS `Users`');
