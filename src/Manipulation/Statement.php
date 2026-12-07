@@ -95,13 +95,13 @@ abstract class Statement extends \Aplus\Database\Statement
         if (!isset($this->sql['limit'])) {
             return null;
         }
-        if ($this->sql['limit']['limit'] < 1) {
-            throw new InvalidArgumentException('LIMIT must be greater than 0');
+        if ($this->sql['limit']['limit'] < 0) {
+            throw new InvalidArgumentException('LIMIT must be greater than or equal to 0');
         }
         $offset = $this->sql['limit']['offset'];
         if ($offset !== null) {
-            if ($offset < 1) {
-                throw new InvalidArgumentException('LIMIT OFFSET must be greater than 0');
+            if ($offset < 0) {
+                throw new InvalidArgumentException('LIMIT OFFSET must be greater than or equal to 0');
             }
             $offset = " OFFSET {$this->sql['limit']['offset']}";
         }

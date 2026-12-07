@@ -30,19 +30,25 @@ final class StatementTest extends TestCase
         self::assertSame(' LIMIT 10 OFFSET 20', $this->statement->renderLimit());
     }
 
-    public function testLimitLessThanOne() : void
+    public function testLimitLessThanZero() : void
     {
         $this->statement->limit(0);
+        $this->statement->renderLimit();
+        $this->statement->reset();
+        $this->statement->limit(-1);
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('LIMIT must be greater than 0');
+        $this->expectExceptionMessage('LIMIT must be greater than or equal to 0');
         $this->statement->renderLimit();
     }
 
-    public function testLimitOffsetLessThanOne() : void
+    public function testLimitOffsetLessThanZero() : void
     {
         $this->statement->limit(10, 0);
+        $this->statement->renderLimit();
+        $this->statement->reset();
+        $this->statement->limit(10, -1);
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('LIMIT OFFSET must be greater than 0');
+        $this->expectExceptionMessage('LIMIT OFFSET must be greater than or equal to 0');
         $this->statement->renderLimit();
     }
 
