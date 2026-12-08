@@ -420,11 +420,19 @@ class Select extends Statement
         if ($this->sql['into_dumpfile']['variables']) {
             $variables = [];
             foreach ($this->sql['into_dumpfile']['variables'] as $variable) {
+                $this->validateIntoDumpfileVariable($variable);
                 $variables[] = "@{$variable}";
             }
             $definition .= ' INTO ' . \implode(', ', $variables);
         }
         return " INTO DUMPFILE {$definition}";
+    }
+
+    protected function validateIntoDumpfileVariable(string $variable) : void
+    {
+        if (!\preg_match('/^[a-zA-Z0-9_.$]{1,64}$/', $variable)) {
+            throw new InvalidArgumentException('Invalid variable name: ' . $variable);
+        }
     }
 
     /**

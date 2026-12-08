@@ -220,6 +220,13 @@ final class SelectTest extends TestCase
         $this->select->intoDumpfile(__FILE__)->sql();
     }
 
+    public function testIntoDumpfileInvalidVariableName() : void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid variable name: var1; foo');
+        $this->select->intoDumpfile('/tmp/foo-bar', 'var1; foo')->sql();
+    }
+
     public function testLockForUpdate() : void
     {
         $part = $this->selectAllFrom('t1');
