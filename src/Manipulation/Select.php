@@ -285,7 +285,15 @@ class Select extends Statement
             $arguments[] = $this->database->quote($argument);
         }
         $arguments = \implode(', ', $arguments);
+        $this->validateProcedureName($this->sql['procedure']['name']);
         return " PROCEDURE {$this->sql['procedure']['name']}({$arguments})";
+    }
+
+    protected function validateProcedureName(string $name) : void
+    {
+        if (!\preg_match('/^[a-zA-Z_][a-zA-Z0-9_]{0,63}$/', $name)) {
+            throw new InvalidArgumentException('Invalid PROCEDURE name: ' . $name);
+        }
     }
 
     /**

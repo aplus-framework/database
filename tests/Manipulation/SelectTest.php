@@ -132,6 +132,13 @@ final class SelectTest extends TestCase
         );
     }
 
+    public function testProcedureWithInvalidName() : void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage("Invalid PROCEDURE name: 'foo");
+        $this->select->procedure("'foo")->sql();
+    }
+
     public function testIntoOutfile() : void
     {
         $part = $this->selectAllFrom('t1');
