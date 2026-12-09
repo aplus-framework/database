@@ -11,6 +11,7 @@ namespace Aplus\Database;
 
 use Aplus\Database\Result\Result;
 use InvalidArgumentException;
+use LogicException;
 use RuntimeException;
 
 /**
@@ -57,12 +58,23 @@ class PreparedStatement
      */
     public function exec(bool | float | int | string | null ...$params) : int | string
     {
-        $this->bindParams($params);
-        $this->statement->execute();
-        if ($this->statement->field_count) {
-            $this->statement->free_result();
+        if ($this->sendingBlob && $params !== []) {
+            throw new LogicException(
+                'Do not pass parameters to exec() after sendBlob()'
+            );
         }
-        return $this->statement->affected_rows;
+        if (!$this->sendingBlob) {
+            $this->bindParams($params);
+        }
+        try {
+            $this->statement->execute();
+            if ($this->statement->field_count) {
+                $this->statement->free_result();
+            }
+            return $this->statement->affected_rows;
+        } finally {
+            $this->sendingBlob = false;
+        }
     }
 
     /**

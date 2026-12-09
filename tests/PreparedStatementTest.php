@@ -10,6 +10,7 @@
 namespace Tests\Database;
 
 use Aplus\Database\Result\Result;
+use LogicException;
 
 final class PreparedStatementTest extends TestCase
 {
@@ -124,5 +125,14 @@ final class PreparedStatementTest extends TestCase
             'chunk1chunk2',
             static::$database->query('SELECT `c2` FROM `t1` WHERE `c1` = 3')->fetch()->c2
         );
+    }
+
+    public function testSendBlobWithParamsInExec() : void
+    {
+        $prepared = static::$database->prepare('UPDATE `t1` SET `c2` = ? WHERE `c1` = 3');
+        $prepared->sendBlob('chunk1');
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Do not pass parameters to exec() after sendBlob()');
+        $prepared->exec('foo');
     }
 }
