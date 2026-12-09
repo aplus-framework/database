@@ -127,7 +127,7 @@ class LoadData extends Statement
 
     protected function validateCharset(string $charset) : void
     {
-        if (!\in_array($charset, $this->database->getCharsets())) {
+        if (!\in_array($charset, $this->getCharsets())) {
             throw new InvalidArgumentException('Invalid charset: ' . $charset);
         }
     }

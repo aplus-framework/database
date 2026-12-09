@@ -265,7 +265,7 @@ abstract class TableStatement extends Statement
         return $this->getValue(
             static::OPT_CHARSET,
             $value,
-            $this->database->getCharsets(),
+            $this->getCharsets(),
             \strtolower($value)
         );
     }
