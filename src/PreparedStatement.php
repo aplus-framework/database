@@ -12,6 +12,7 @@ namespace Aplus\Database;
 use Aplus\Database\Result\Result;
 use InvalidArgumentException;
 use LogicException;
+use mysqli_stmt;
 use RuntimeException;
 
 /**
@@ -21,10 +22,10 @@ use RuntimeException;
  */
 class PreparedStatement
 {
-    protected \mysqli_stmt $statement;
+    protected mysqli_stmt $statement;
     protected bool $sendingBlob = false;
 
-    public function __construct(\mysqli_stmt $statement)
+    public function __construct(mysqli_stmt $statement)
     {
         $this->statement = $statement;
     }
