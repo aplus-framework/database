@@ -9,8 +9,12 @@
  */
 namespace Tests\Database;
 
+use Aplus\Database\PreparedStatement;
 use Aplus\Database\Result\Result;
+use InvalidArgumentException;
 use LogicException;
+use Override;
+use stdClass;
 
 final class PreparedStatementTest extends TestCase
 {
@@ -108,6 +112,24 @@ final class PreparedStatementTest extends TestCase
         self::assertInstanceOf(Result::class, $prepared->query(null));
         $this->expectException(\TypeError::class);
         $prepared->query([]); // @phpstan-ignore-line
+    }
+
+    public function testBindParamsInvalidDataType() : void
+    {
+        $prepared = static::$database
+            ->getConnection()
+            ->prepare('SELECT * FROM `t1` WHERE `c1` = ?');
+        $statement = new class($prepared) extends PreparedStatement // @phpstan-ignore-line
+        {
+            #[Override]
+            public function bindParams(array $params) : void
+            {
+                parent::bindParams($params);
+            }
+        };
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid param data type: object');
+        $statement->bindParams([new stdClass()]);
     }
 
     public function testSendBlob() : void
