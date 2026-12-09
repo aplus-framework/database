@@ -54,7 +54,9 @@ class PreparedStatement
      *
      * @param bool|float|int|string|null ...$params Parameters sent to the prepared statement
      *
-     * @return int|string
+     * @throws LogicException if pass params after sendBlob
+     *
+     * @return int|string The number of affected rows
      */
     public function exec(bool | float | int | string | null ...$params) : int | string
     {
