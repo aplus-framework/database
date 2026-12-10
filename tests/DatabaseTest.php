@@ -53,7 +53,14 @@ final class DatabaseTest extends TestCase
 
     public function testConnection() : void
     {
-        $database = new Database($this->getConfig());
+        $config = $this->getConfig();
+        $database = new Database(
+            $config['username'],
+            $config['password'],
+            $config['schema'],
+            $config['host'],
+            $config['port'],
+        );
         self::assertInstanceOf(Database::class, $database);
     }
 

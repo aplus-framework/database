@@ -140,8 +140,8 @@ final class PreparedStatementTest extends TestCase
             static::$database->query('SELECT `c2` FROM `t1` WHERE `c1` = 3')->fetch()->c2
         );
         $prepared = static::$database->prepare('UPDATE `t1` SET `c2` = ? WHERE `c1` = 3');
-        $prepared->sendBlob('chunk1');
-        $prepared->sendBlob('chunk2');
+        self::assertTrue($prepared->sendBlob('chunk1'));
+        self::assertTrue($prepared->sendBlob('chunk2'));
         self::assertSame(1, $prepared->exec());
         self::assertSame(
             'chunk1chunk2',
