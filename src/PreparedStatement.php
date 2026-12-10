@@ -41,6 +41,9 @@ class PreparedStatement
      */
     public function query(bool | float | int | string | null ...$params) : Result
     {
+        if ($this->sendingBlob) {
+            throw new LogicException('Do not use query() while sendBlob() is active');
+        }
         $this->bindParams($params);
         $this->statement->execute();
         $result = $this->statement->get_result();

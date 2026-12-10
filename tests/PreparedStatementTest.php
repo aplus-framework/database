@@ -157,4 +157,13 @@ final class PreparedStatementTest extends TestCase
         $this->expectExceptionMessage('Do not pass parameters to exec() after sendBlob()');
         $prepared->exec('foo');
     }
+
+    public function testSendBlobWithQuery() : void
+    {
+        $prepared = static::$database->prepare('UPDATE `t1` SET `c2` = ? WHERE `c1` = 3');
+        $prepared->sendBlob('chunk1');
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Do not use query() while sendBlob() is active');
+        $prepared->query();
+    }
 }
