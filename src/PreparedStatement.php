@@ -88,31 +88,30 @@ class PreparedStatement
      */
     protected function bindParams(array $params) : void
     {
-        $this->sendingBlob = false;
-        if (empty($params)) {
+        if ($params === []) {
             return;
         }
         $types = '';
         foreach ($params as &$param) {
-            $type = \gettype($param);
+            $type = \get_debug_type($param);
             switch ($type) {
-                case 'boolean':
+                case 'bool':
                     $types .= 'i';
                     $param = (int) $param;
                     break;
-                case 'double':
+                case 'float':
                     $types .= 'd';
                     break;
-                case 'integer':
+                case 'int':
                     $types .= 'i';
                     break;
-                case 'NULL':
+                case 'null':
                 case 'string':
                     $types .= 's';
                     break;
                 default:
                     throw new InvalidArgumentException(
-                        "Invalid param data type: {$type}"
+                        'Invalid param data type: ' . $type
                     );
             }
         }

@@ -128,7 +128,7 @@ final class PreparedStatementTest extends TestCase
             }
         };
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid param data type: object');
+        $this->expectExceptionMessage('Invalid param data type: stdClass');
         $statement->bindParams([new stdClass()]);
     }
 
