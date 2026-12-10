@@ -119,6 +119,17 @@ class PreparedStatement
         $this->statement->bind_param($types, ...$params);
     }
 
+    /**
+     * Sends data to the server in chunks.
+     *
+     * NOTE: This method allows you to send data using only a single parameter
+     * for the prepared statement. If you need to use more than one parameter,
+     * call the `prepare` method directly from the MySQLi connection instance.
+     *
+     * @param string $chunk The chunk to be sent
+     *
+     * @return bool True on success or false on failure
+     */
     public function sendBlob(string $chunk) : bool
     {
         if (!$this->sendingBlob) {
