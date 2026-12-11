@@ -163,9 +163,9 @@ class Result
      * @param string|null $class
      * @param mixed ...$constructor
      *
-     * @return object
+     * @return object|null
      */
-    public function fetchRow(int $offset, ?string $class = null, mixed ...$constructor) : object
+    public function fetchRow(int $offset, ?string $class = null, mixed ...$constructor) : ?object
     {
         $this->checkIsFree();
         $this->moveCursor($offset);
