@@ -386,6 +386,7 @@ class Database
     public function reconnect() : static
     {
         $this->close();
+        $this->failoverIndex = null;
         return $this->connect($this->getConfig());
     }
 
