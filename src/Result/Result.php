@@ -199,9 +199,9 @@ class Result
      *
      * @param int $offset
      *
-     * @return array<string, float|int|string|null>
+     * @return array<string,float|int|string|null>|null
      */
-    public function fetchArrayRow(int $offset) : array
+    public function fetchArrayRow(int $offset) : ?array
     {
         $this->checkIsFree();
         $this->moveCursor($offset);
