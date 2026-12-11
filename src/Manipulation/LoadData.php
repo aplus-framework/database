@@ -179,7 +179,7 @@ class LoadData extends Statement
             $part .= '  TERMINATED BY ' . $this->sql['columns_terminated_by'] . \PHP_EOL;
         }
         if (isset($this->sql['columns_enclosed_by'])) {
-            if (isset($this->sql['columns_enclosed_by_opt'])) {
+            if ($this->sql['columns_enclosed_by_opt']) {
                 $part .= '  OPTIONALLY';
             }
             $part .= ' ENCLOSED BY ' . $this->sql['columns_enclosed_by'] . \PHP_EOL;
