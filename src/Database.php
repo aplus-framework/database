@@ -771,14 +771,15 @@ class Database
         }
         $this->inTransaction = true;
         $this->mysqli->autocommit(false);
-        $this->mysqli->begin_transaction();
         try {
+            $this->mysqli->begin_transaction();
             $statements($this);
             $this->mysqli->commit();
         } catch (Throwable $throwable) {
             $this->mysqli->rollback();
             throw $throwable;
         } finally {
+            $this->mysqli->autocommit(true);
             $this->inTransaction = false;
         }
         return $this;
