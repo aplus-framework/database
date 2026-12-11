@@ -36,6 +36,7 @@ use mysqli_sql_exception;
 use mysqli_warning;
 use RuntimeException;
 use SensitiveParameter;
+use Throwable;
 
 /**
  * Class Database.
@@ -758,7 +759,7 @@ class Database
      *
      * @param callable $statements
      *
-     * @throws Exception if statements fail
+     * @throws Throwable if statements fail
      * @throws LogicException if transaction already is active
      *
      * @return static
@@ -774,9 +775,9 @@ class Database
         try {
             $statements($this);
             $this->mysqli->commit();
-        } catch (Exception $exception) {
+        } catch (Throwable $throwable) {
             $this->mysqli->rollback();
-            throw $exception;
+            throw $throwable;
         } finally {
             $this->inTransaction = false;
         }
