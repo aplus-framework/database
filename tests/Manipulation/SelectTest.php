@@ -328,7 +328,7 @@ final class SelectTest extends TestCase
         $this->select->limit(1);
         $result = $this->select->run();
         self::assertInstanceOf(Result::class, $result);
-        self::assertTrue($result->moveCursor(0));
+        self::assertInstanceOf(Result::class, $result->moveCursor(0));
     }
 
     public function testRunUnbuffered() : void

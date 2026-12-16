@@ -11,8 +11,8 @@ namespace Aplus\Database\Result;
 
 use LogicException;
 use mysqli_result;
-use OutOfBoundsException;
-use OutOfRangeException;
+use RuntimeException;
+use ValueError;
 
 /**
  * Class Result.
@@ -86,22 +86,22 @@ class Result
      * number of rows minus one
      *
      * @throws LogicException if is an unbuffered result
-     * @throws OutOfBoundsException for invalid cursor offset
+     * @throws RuntimeException for cursor cannot be moved to offset
+     * @throws ValueError if offset is not greater than or equal to 0
      *
-     * @return bool
+     * @return static
      */
-    public function moveCursor(int $offset) : bool
+    public function moveCursor(int $offset) : static
     {
         $this->checkIsFree();
         if (!$this->isBuffered()) {
             throw new LogicException('Cursor cannot be moved on unbuffered results');
         }
-        if ($offset < 0 || ($offset !== 0 && $offset >= $this->result->num_rows)) {
-            throw new OutOfRangeException(
-                "Invalid cursor offset: {$offset}"
-            );
+        $moved = $this->result->data_seek($offset);
+        if ($moved === false) {
+            throw new RuntimeException('Cursor cannot be moved to offset ' . $offset);
         }
-        return $this->result->data_seek($offset);
+        return $this;
     }
 
     /**

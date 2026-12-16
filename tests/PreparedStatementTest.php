@@ -73,7 +73,7 @@ final class PreparedStatementTest extends TestCase
         $result = static::$database->prepare('SELECT * FROM `t1`')->query();
         self::assertSame('a', $result->fetch()->c2);
         self::assertSame('b', $result->fetch()->c2);
-        self::assertTrue($result->moveCursor(0));
+        self::assertInstanceOf(Result::class, $result->moveCursor(0));
         self::assertSame('a', $result->fetch()->c2);
     }
 
