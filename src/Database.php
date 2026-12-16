@@ -287,7 +287,7 @@ class Database
                     $flags += \MYSQLI_CLIENT_SSL_DONT_VERIFY_SERVER_CERT;
                 }
             }
-            $this->mysqli->real_connect(
+            $connected = @$this->mysqli->real_connect(
                 ($config['persistent'] ? 'p:' : '') . $config['host'],
                 $config['username'],
                 $config['password'],
@@ -296,6 +296,12 @@ class Database
                 $config['socket'],
                 $flags
             );
+            if ($connected === false) {
+                throw new mysqli_sql_exception(
+                    $this->mysqli->connect_error,
+                    $this->mysqli->connect_errno
+                );
+            }
         } catch (mysqli_sql_exception $exception) {
             $log = "Database: Connection failed for '{$config['username']}'@'{$config['host']}'";
             $log .= $this->failoverIndex !== null ? " (failover: {$this->failoverIndex})" : '';

@@ -86,6 +86,15 @@ final class DatabaseTest extends TestCase
         new Database($config);
     }
 
+    public function testConnectionWithReportOff() : void
+    {
+        $config = $this->getConfig();
+        $config['report'] = \MYSQLI_REPORT_OFF;
+        $config['username'] = 'error-foo';
+        $this->expectException(mysqli_sql_exception::class);
+        new Database($config);
+    }
+
     public function testConnectionFailWithLogger() : void
     {
         $file = \sys_get_temp_dir() . '/database.log';
