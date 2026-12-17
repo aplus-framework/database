@@ -370,18 +370,16 @@ class Database
     /**
      * Closes the connection if it is open.
      *
-     * @return bool
+     * @return true
      */
-    public function close() : bool
+    public function close() : true
     {
         if (!$this->isOpen()) {
             return true;
         }
-        $closed = $this->mysqli->close();
-        if ($closed) {
-            $this->mysqli = null;
-        }
-        return $closed;
+        $this->mysqli->close();
+        $this->mysqli = null;
+        return true;
     }
 
     /**
