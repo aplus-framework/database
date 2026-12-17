@@ -360,6 +360,11 @@ class Database
     /**
      * Tells if the connection is open.
      *
+     * NOTE: This method only checks whether the connection was closed within
+     * the `Database` class via the `close` method. It does not detect if the
+     * connection was closed directly through the `mysqli` object - for
+     * instance, via the {@see Database::getConnection()} method.
+     *
      * @return bool
      */
     public function isOpen() : bool
