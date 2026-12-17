@@ -120,10 +120,12 @@ class Result
     /**
      * Fetches the current row as object and move the cursor to the next.
      *
-     * @param string|null $class
+     * @template T of object
+     *
+     * @param class-string<T>|null $class
      * @param mixed ...$constructor
      *
-     * @return object|null
+     * @return T|null
      */
     public function fetch(?string $class = null, mixed ...$constructor) : ?object
     {
@@ -141,10 +143,12 @@ class Result
     /**
      * Fetches all rows as objects.
      *
-     * @param string|null $class
+     * @template T of object
+     *
+     * @param class-string<T>|null $class
      * @param mixed ...$constructor
      *
-     * @return array<int,object>
+     * @return array<int,T>
      */
     public function fetchAll(?string $class = null, mixed ...$constructor) : array
     {
@@ -159,11 +163,13 @@ class Result
     /**
      * Fetches a specific row as object and move the cursor to the next.
      *
+     * @template T of object
+     *
      * @param int $offset
-     * @param string|null $class
+     * @param class-string<T>|null $class
      * @param mixed ...$constructor
      *
-     * @return object|null
+     * @return T|null
      */
     public function fetchRow(int $offset, ?string $class = null, mixed ...$constructor) : ?object
     {
