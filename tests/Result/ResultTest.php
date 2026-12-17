@@ -237,4 +237,39 @@ final class ResultTest extends TestCase
         self::assertSame('t1', $fields[1]->table);
         self::assertSame('c2', $fields[1]->name);
     }
+
+    /**
+     * @dataProvider checkIsFreeProvider
+     *
+     * @param string $method
+     * @param array<mixed> $params
+     *
+     * @return void
+     */
+    public function testCheckIsFree(string $method, array $params = []) : void
+    {
+        $this->result->{$method}(...$params);
+        $this->result->free();
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Result is already free');
+        $this->result->{$method}(...$params);
+    }
+
+    /**
+     * @return array<array<mixed>>
+     */
+    public static function checkIsFreeProvider() : array
+    {
+        return [
+            ['moveCursor', [0]],
+            ['fetch'],
+            ['fetchAll'],
+            ['fetchRow', [0]],
+            ['fetchArray'],
+            ['fetchArrayAll'],
+            ['fetchArrayRow', [0]],
+            ['numRows'],
+            ['fetchFields'],
+        ];
+    }
 }
