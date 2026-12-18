@@ -386,19 +386,19 @@ abstract class TableStatement extends Statement
 
     private function makePageCompressed(string $value) : string
     {
-        return $this->getValue(
-            static::OPT_PAGE_COMPRESSED,
-            $value,
-            \array_map('strval', \range(0, 9))
-        );
+        return $this->getValue(static::OPT_PAGE_COMPRESSED, $value, [
+            '0',
+            '1',
+        ]);
     }
 
     private function makePageCompressionLevel(string $value) : string
     {
-        return $this->getValue(static::OPT_PAGE_COMPRESSION_LEVEL, $value, [
-            '0',
-            '1',
-        ]);
+        return $this->getValue(
+            static::OPT_PAGE_COMPRESSION_LEVEL,
+            $value,
+            \array_map('strval', \range(0, 9))
+        );
     }
 
     private function makePassword(string $value) : string

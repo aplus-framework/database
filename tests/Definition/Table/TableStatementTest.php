@@ -235,9 +235,11 @@ final class TableStatementTest extends \Tests\Database\TestCase
     {
         $this->statement->option(TableStatement::OPT_PAGE_COMPRESSED, 0);
         self::assertSame(' PAGE_COMPRESSED = 0', $this->statement->sql());
-        $this->statement->option(TableStatement::OPT_PAGE_COMPRESSED, 10);
+        $this->statement->option(TableStatement::OPT_PAGE_COMPRESSED, 1);
+        self::assertSame(' PAGE_COMPRESSED = 1', $this->statement->sql());
+        $this->statement->option(TableStatement::OPT_PAGE_COMPRESSED, 2);
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid PAGE_COMPRESSED option value: 10');
+        $this->expectExceptionMessage('Invalid PAGE_COMPRESSED option value: 2');
         $this->statement->sql();
     }
 
@@ -245,9 +247,11 @@ final class TableStatementTest extends \Tests\Database\TestCase
     {
         $this->statement->option(TableStatement::OPT_PAGE_COMPRESSION_LEVEL, 0);
         self::assertSame(' PAGE_COMPRESSION_LEVEL = 0', $this->statement->sql());
-        $this->statement->option(TableStatement::OPT_PAGE_COMPRESSION_LEVEL, 2);
+        $this->statement->option(TableStatement::OPT_PAGE_COMPRESSION_LEVEL, 9);
+        self::assertSame(' PAGE_COMPRESSION_LEVEL = 9', $this->statement->sql());
+        $this->statement->option(TableStatement::OPT_PAGE_COMPRESSION_LEVEL, 10);
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid PAGE_COMPRESSION_LEVEL option value: 2');
+        $this->expectExceptionMessage('Invalid PAGE_COMPRESSION_LEVEL option value: 10');
         $this->statement->sql();
     }
 
