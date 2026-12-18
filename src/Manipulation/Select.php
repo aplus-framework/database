@@ -501,6 +501,7 @@ class Select extends Statement
         }
         $part = $this->renderJoin();
         if ($part) {
+            $this->hasFrom('JOIN');
             $sql .= $part . \PHP_EOL;
         }
         $part = $this->renderWhere();
