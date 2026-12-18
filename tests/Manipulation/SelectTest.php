@@ -39,6 +39,14 @@ final class SelectTest extends TestCase
         return $this->select->sql();
     }
 
+    public function testWithoutFrom() : void
+    {
+        self::assertSame(
+            "SELECT\n (1 + 1)\n",
+            $this->select->expressions(static fn () => '1 + 1')->sql()
+        );
+    }
+
     public function testOptions() : void
     {
         $this->select->options($this->select::OPT_ALL);

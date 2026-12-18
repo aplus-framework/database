@@ -520,22 +520,18 @@ class Select extends Statement
         }
         $part = $this->renderGroupBy();
         if ($part) {
-            $this->hasFrom('GROUP BY');
             $sql .= $part . \PHP_EOL;
         }
         $part = $this->renderHaving();
         if ($part) {
-            $this->hasFrom('HAVING');
             $sql .= $part . \PHP_EOL;
         }
         $part = $this->renderOrderBy();
         if ($part) {
-            $this->hasFrom('ORDER BY');
             $sql .= $part . \PHP_EOL;
         }
         $part = $this->renderLimit();
         if ($part) {
-            $this->hasFrom('LIMIT');
             $sql .= $part . \PHP_EOL;
         }
         $part = $this->renderProcedure();
@@ -545,7 +541,6 @@ class Select extends Statement
         }
         $part = $this->renderIntoOutfile();
         if ($part) {
-            $this->hasFrom('INTO OUTFILE');
             $sql .= $part . \PHP_EOL;
         }
         $part = $this->renderIntoDumpfile();
