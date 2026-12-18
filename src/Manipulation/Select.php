@@ -328,11 +328,6 @@ class Select extends Statement
         if (!isset($this->sql['into_outfile'])) {
             return null;
         }
-        if (\is_file($this->sql['into_outfile']['filename'])) {
-            throw new LogicException(
-                "INTO OUTFILE filename must not exist: {$this->sql['into_outfile']['filename']}"
-            );
-        }
         $definition = $this->database->quote($this->sql['into_outfile']['filename']);
         if ($this->sql['into_outfile']['charset']) {
             $definition .= ' CHARACTER SET '
@@ -410,11 +405,6 @@ class Select extends Statement
     {
         if (!isset($this->sql['into_dumpfile'])) {
             return null;
-        }
-        if (\is_file($this->sql['into_dumpfile']['filepath'])) {
-            throw new LogicException(
-                "INTO DUMPFILE filepath must not exist: {$this->sql['into_dumpfile']['filepath']}"
-            );
         }
         $definition = $this->database->quote($this->sql['into_dumpfile']['filepath']);
         if ($this->sql['into_dumpfile']['variables']) {

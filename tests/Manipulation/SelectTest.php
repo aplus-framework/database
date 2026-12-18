@@ -181,14 +181,6 @@ final class SelectTest extends TestCase
         );
     }
 
-    public function testIntoOutfileFileExists() : void
-    {
-        $this->selectAllFrom('t1');
-        $this->expectException(\LogicException::class);
-        $this->expectExceptionMessage('INTO OUTFILE filename must not exist: ' . __FILE__);
-        $this->select->intoOutfile(__FILE__)->sql();
-    }
-
     public function testInvalidIntoOutfileFieldOption() : void
     {
         $this->selectAllFrom('t1');
@@ -218,14 +210,6 @@ final class SelectTest extends TestCase
             $part . " INTO DUMPFILE '/tmp/foo-bar' INTO @var1, @Var2\n",
             $this->select->intoDumpfile('/tmp/foo-bar', 'var1', 'Var2')->sql()
         );
-    }
-
-    public function testIntoDumpfileFileExists() : void
-    {
-        $this->selectAllFrom('t1');
-        $this->expectException(\LogicException::class);
-        $this->expectExceptionMessage('INTO DUMPFILE filepath must not exist: ' . __FILE__);
-        $this->select->intoDumpfile(__FILE__)->sql();
     }
 
     public function testIntoDumpfileInvalidVariableName() : void
