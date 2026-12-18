@@ -777,19 +777,22 @@ class Database
     public function transaction(callable $statements) : static
     {
         if ($this->inTransaction) {
-            throw new LogicException('Transaction already is active');
+            throw new LogicException('Transaction is already active');
         }
-        $this->inTransaction = true;
-        $this->mysqli->autocommit(false);
         try {
-            $this->mysqli->begin_transaction();
-            $statements($this);
-            $this->mysqli->commit();
-        } catch (Throwable $throwable) {
-            $this->mysqli->rollback();
-            throw $throwable;
+            $this->mysqli->autocommit(false);
+            $this->inTransaction = true;
+            try {
+                $this->mysqli->begin_transaction();
+                $statements($this);
+                $this->mysqli->commit();
+            } catch (Throwable $throwable) {
+                $this->mysqli->rollback();
+                throw $throwable;
+            } finally {
+                $this->mysqli->autocommit(true);
+            }
         } finally {
-            $this->mysqli->autocommit(true);
             $this->inTransaction = false;
         }
         return $this;

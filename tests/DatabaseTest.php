@@ -423,7 +423,7 @@ final class DatabaseTest extends TestCase
     {
         $this->createDummyData();
         $this->expectException(\LogicException::class);
-        $this->expectExceptionMessage('Transaction already is active');
+        $this->expectExceptionMessage('Transaction is already active');
         static::$database->transaction(static function (Database $db) : void {
             $db->transaction(static function (Database $db) : void {
                 $db->exec('INSERT INTO `t1` SET `c2` = "a"');
