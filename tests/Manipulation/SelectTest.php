@@ -13,6 +13,7 @@ use Aplus\Database\Manipulation\Select;
 use Aplus\Database\Result\Result;
 use Closure;
 use InvalidArgumentException;
+use LogicException;
 use Tests\Database\TestCase;
 
 final class SelectTest extends TestCase
@@ -77,7 +78,7 @@ final class SelectTest extends TestCase
     public function testIOptionsConflictAllAndDistinct() : void
     {
         $this->select->options($this->select::OPT_ALL, $this->select::OPT_DISTINCT);
-        $this->expectException(\LogicException::class);
+        $this->expectException(LogicException::class);
         $this->expectExceptionMessage('Options ALL and DISTINCT can not be used together');
         $this->select->sql();
     }
@@ -85,7 +86,7 @@ final class SelectTest extends TestCase
     public function testIOptionsConflictSqlCacheAndSqlNoCache() : void
     {
         $this->select->options($this->select::OPT_SQL_CACHE, $this->select::OPT_SQL_NO_CACHE);
-        $this->expectException(\LogicException::class);
+        $this->expectException(LogicException::class);
         $this->expectExceptionMessage('Options SQL_CACHE and SQL_NO_CACHE can not be used together');
         $this->select->sql();
     }
@@ -138,6 +139,13 @@ final class SelectTest extends TestCase
             $part . " PROCEDURE count_bar('a', 1)\n",
             $this->select->procedure('count_bar', 'a', 1)->sql()
         );
+    }
+
+    public function testProcedureWithoutFrom() : void
+    {
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Clause PROCEDURE only works with FROM');
+        $this->select->procedure('count_bar', 'a', 1)->sql();
     }
 
     public function testProcedureWithInvalidName() : void
@@ -235,7 +243,7 @@ final class SelectTest extends TestCase
     public function testInvalidLockForUpdateWait() : void
     {
         $this->selectAllFrom('t1');
-        $this->expectException(\LogicException::class);
+        $this->expectException(LogicException::class);
         $this->expectExceptionMessage('Invalid FOR UPDATE WAIT value: -1');
         $this->select->lockForUpdate(-1)->sql();
     }
@@ -256,7 +264,7 @@ final class SelectTest extends TestCase
     public function testInvalidLockInShareModeWait() : void
     {
         $this->selectAllFrom('t1');
-        $this->expectException(\LogicException::class);
+        $this->expectException(LogicException::class);
         $this->expectExceptionMessage('Invalid LOCK IN SHARE MODE WAIT value: -10');
         $this->select->lockInShareMode(-10)->sql();
     }
@@ -270,6 +278,13 @@ final class SelectTest extends TestCase
         );
     }
 
+    public function testJoinWithoutFrom() : void
+    {
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Clause JOIN only works with FROM');
+        $this->select->joinUsing('t2', 'user_id')->sql();
+    }
+
     public function testWhere() : void
     {
         $part = $this->selectAllFrom('t1');
@@ -277,6 +292,13 @@ final class SelectTest extends TestCase
             $part . " WHERE `id` = 10\n",
             $this->select->whereEqual('id', 10)->sql()
         );
+    }
+
+    public function testWhereWithoutFrom() : void
+    {
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Clause WHERE only works with FROM');
+        $this->select->whereEqual('id', 10)->sql();
     }
 
     public function testGroupBy() : void
@@ -330,7 +352,7 @@ final class SelectTest extends TestCase
         $this->select->limit(1);
         $result = $this->select->runUnbuffered();
         self::assertInstanceOf(Result::class, $result);
-        $this->expectException(\LogicException::class);
+        $this->expectException(LogicException::class);
         $result->moveCursor(0);
     }
 }
