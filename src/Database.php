@@ -697,7 +697,7 @@ class Database
      *
      * @param string $statement
      *
-     * @return int|string
+     * @return int|string the number of affected rows
      */
     public function exec(#[Language('SQL')] string $statement) : int | string
     {
